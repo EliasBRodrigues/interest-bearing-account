@@ -20,7 +20,7 @@ public class ServerController {
     private AuthService auth;
 
     @Autowired
-    private AccountService accounts;
+    private AccountService accountService;
 
     @Autowired
     private RateService rateService;
@@ -42,7 +42,7 @@ public class ServerController {
     @GetMapping("/contas/{id}/saldo")
     public AccountService.Balance balance(@PathVariable String id, Principal principal) {
         own(id, principal);
-        return accounts.balance(id);
+        return accountService.balance(id);
     }
 
     @GetMapping("/contas/{id}/extrato")
@@ -52,7 +52,7 @@ public class ServerController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
         own(id, principal);
-        return accounts.statement(id, page, size);
+        return accountService.statement(id, page, size);
     }
 
     @PostMapping("/contas/{id}/depositos")
@@ -62,7 +62,7 @@ public class ServerController {
             Principal principal,
             @RequestBody(required = false) Map<String, Object> body) {
         own(id, principal);
-        return accounts.move(id, body == null ? null : body.get("valor"), false);
+        return accountService.move(id, body == null ? null : body.get("valor"), false);
     }
 
     @PostMapping("/contas/{id}/saques")
@@ -72,7 +72,7 @@ public class ServerController {
             Principal principal,
             @RequestBody(required = false) Map<String, Object> body) {
         own(id, principal);
-        return accounts.move(id, body == null ? null : body.get("valor"), true);
+        return accountService.move(id, body == null ? null : body.get("valor"), true);
     }
 
     //
