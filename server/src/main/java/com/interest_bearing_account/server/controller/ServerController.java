@@ -81,11 +81,15 @@ public class ServerController {
         return rateService.get();
     }
 
+    @PutMapping("/taxa")
+    public RateService.Rate setRate(@RequestBody(required = false) Map<String, Object> body) {
+        return rateService.set(body == null ? null : body.get("taxaDiaria"));
+    }
+
     @GetMapping("/fechamentos/{data}")
     public ClosingService.Closing closing(@PathVariable LocalDate data) {
         return closingService.get(data);
     }
-
 
     private void own(String id, Principal principal) {
         if (!id.equals(principal.getName()))
