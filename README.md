@@ -60,14 +60,14 @@ Instale JDK 25, Maven 3.9+ e Node.js 22.12+ (ou versão mais recente compatível
 Terminal 1:
 
 ```sh
-cd backend
+cd server
 mvn spring-boot:run
 ```
 
 Terminal 2:
 
 ```sh
-cd frontend
+cd web
 npm ci
 npm run dev
 ```
