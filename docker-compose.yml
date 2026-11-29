@@ -1,0 +1,47 @@
+services:
+  db:
+    build: ./database
+    environment:
+      DB_USER: sa
+      DB_PASSWORD: ${DB_PASSWORD:-conta-local}
+    ports:
+      - "127.0.0.1:8082:8082"
+    volumes:
+      - h2-data:/data
+    healthcheck:
+      test:
+        ["CMD", "java", "-cp", "/opt/h2/h2.jar:/opt/h2", "DbServer", "health"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+  app:
+    build: ./server
+    ports:
+      - "8081:8081"
+    environment:
+      DB_URL: "jdbc:h2:tcp://db:9092/./conta;LOCK_TIMEOUT=30000"
+      DB_USER: sa
+      DB_PASSWORD: ${DB_PASSWORD:-conta-local}
+      CORS_ORIGIN: "http://localhost:9000"
+      # valida o esquema existente.
+      SPRING_JPA_HIBERNATE_DDL_AUTO: "validate"
+      SPRING_JPA_OPEN_IN_VIEW: "false"
+      FECHAMENTO_AUTOMATICO: "${FECHAMENTO_AUTOMATICO:-true}"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  front:
+    build:
+      context: ./web
+      args:
+        VITE_API_URL: "http://localhost:8081"
+    ports:
+      - "9000:80"
+    depends_on:
+      - app
+    restart: unless-stopped
+volumes:
+  h2-data:
