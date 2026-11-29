@@ -46,7 +46,7 @@ Copie .env.example para .env para personalizar DB_PASSWORD antes da primeira ini
 ```sh
 curl -X PUT http://localhost:8081/taxa -H "Content-Type: application/json" -d '{"taxaDiaria":"0.0003"}'
 curl -X POST "http://localhost:8081/fechamentos?data=2026-01-01"
-curl http://localhost:8081/fechamentos/2026-01-01
+curl -X GET http://localhost:8081/fechamentos/2026-01-01
 ```
 
 A taxa é uma **fração decimal**: 0.0003 equivale a 0,0300% ao dia. A data de exemplo deve estar no passado ou ser hoje; qualquer data futura retorna 422. No Windows PowerShell, use curl.exe ou os exemplos do arquivo API.http no editor.
