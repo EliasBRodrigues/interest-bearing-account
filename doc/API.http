@@ -1,0 +1,55 @@
+@api = http://localhost:8081
+@contaId = substitua-pelo-id-retornado
+@token = substitua-pelo-token-retornado
+
+### saude
+GET {{api}}/actuator/health
+
+### abrir conta (não retorna token)
+POST {{api}}/contas
+Content-Type: application/json
+
+{"titular":"Ana Silva","senha":"segredo123"}
+
+### login: use o número retornado no cadastro
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{"numero":"100001","senha":"segredo123"}
+
+### saldo
+GET {{api}}/contas/{{contaId}}/saldo
+Authorization: Bearer {{token}}
+
+### deposito
+POST {{api}}/contas/{{contaId}}/depositos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"valor":"1000.00"}
+
+### saque
+POST {{api}}/contas/{{contaId}}/saques
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"valor":"500.00"}
+
+### extrato paginado
+GET {{api}}/contas/{{contaId}}/extrato?page=0&size=20
+Authorization: Bearer {{token}}
+
+### taxa de 0,0300% ao dia (fração decimal)
+PUT {{api}}/taxa
+Content-Type: application/json
+
+{"taxaDiaria":"0.0003"}
+
+### consultar taxa
+GET {{api}}/taxa
+
+### fechar uma data passada (datas futuras retornam 422)
+POST {{api}}/fechamentos?data=2026-01-01
+
+### acompanhar fechamento
+GET {{api}}/fechamentos/2026-01-01
