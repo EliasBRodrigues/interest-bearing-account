@@ -40,7 +40,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(
                         c ->
                                 c.requestMatchers(HttpMethod.POST, "/contas", "/auth/login").permitAll()
-                                        .requestMatchers("/taxa", "/fechamentos", "/fechamentos/**").permitAll()
+                                        .requestMatchers("/actuator/health", "/taxa", "/fechamentos", "/fechamentos/**").permitAll()
                                         .requestMatchers("/contas/**").authenticated()
                                         .anyRequest()
                                         .denyAll())
