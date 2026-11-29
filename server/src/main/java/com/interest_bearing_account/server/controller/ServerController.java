@@ -91,6 +91,11 @@ public class ServerController {
         return closingService.get(data);
     }
 
+    @PostMapping("/fechamentos")
+    public ClosingService.Closing close(@RequestParam LocalDate data) {
+        return closingService.run(data);
+    }
+
     private void own(String id, Principal principal) {
         if (!id.equals(principal.getName()))
             throw new ApiException(403, "ACESSO_NEGADO", "Você só pode acessar a sua própria conta.");
