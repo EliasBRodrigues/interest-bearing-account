@@ -1,0 +1,12 @@
+.tools/
+node_modules/
+target/
+dist/
+coverage/
+data/
+.env
+*.log
+*.zip
+*.bundle
+.DS_Store
+*.sha256
